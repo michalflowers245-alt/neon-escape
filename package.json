@@ -1,0 +1,22 @@
+{
+  "name": "neon-escape",
+  "description": "Procedural 3D endless-flight game for the browser",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

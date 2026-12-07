@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="驾驶悬浮飞船穿过霓虹航道，躲避障碍并收集能量。无需登录，最高分保存在本机浏览器。" />
+    <meta name="theme-color" content="#05010c" />
+    <title>霓虹逃生</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2305010c' width='32' height='32'/%3E%3Cpath fill='%237ef6ff' d='M3 19 L16 7 L29 19 L16 15 Z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="flash"></div>
+      <div id="danger"></div>
+      <div id="vignette"></div>
+      <div id="scanlines"></div>
+
+      <section id="hud" class="is-hidden">
+        <div class="hud-top">
+          <div class="stat">
+            <span class="label">分数</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">倍率</span>
+            <strong id="mult">x1.00</strong>
+          </div>
+          <div class="stat">
+            <span class="label">最高</span>
+            <strong id="best">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">航速</span>
+            <strong id="speed">0</strong>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div class="meter">
+            <span class="label">生命</span>
+            <div class="bar"><div id="hp-fill"></div></div>
+          </div>
+          <div class="meter">
+            <span class="label">能量</span>
+            <div class="bar bar-energy"><div id="en-fill"></div></div>
+          </div>
+          <div class="meter meter-dash">
+            <span class="label">冲刺</span>
+            <div class="bar bar-dash"><div id="dash-fill"></div></div>
+            <em id="dash-label">就绪</em>
+          </div>
+        </div>
+        <p id="hint">WASD / 方向键移动 · Shift 冲刺 · Esc 暂停</p>
+        <p id="score-pop"></p>
+        <div class="touch-controls" aria-label="触屏飞行控制">
+          <div class="touch-pad" aria-label="移动方向">
+            <button type="button" data-input-code="ArrowUp" aria-label="向上">▲</button>
+            <button type="button" data-input-code="ArrowLeft" aria-label="向左">◀</button>
+            <button type="button" data-input-code="ArrowDown" aria-label="向下">▼</button>
+            <button type="button" data-input-code="ArrowRight" aria-label="向右">▶</button>
+          </div>
+          <button class="touch-dash" type="button" data-input-code="ShiftLeft" aria-label="冲刺">冲刺</button>
+        </div>
+      </section>
+
+      <section id="menu" class="screen">
+        <div class="panel">
+          <p class="eyebrow">NEON ESCAPE</p>
+          <h1>霓虹逃生</h1>
+          <p class="lead">驾驶悬浮飞船，穿过不断延伸的霓虹航道。躲开红光障碍，吞下能量球，把航线飞得更远。</p>
+          <p class="best-line">历史最高分 <strong id="menu-best">0</strong></p>
+          <button id="start-btn" type="button">开始飞行</button>
+          <div class="controls">
+            <div><kbd>W A S D</kbd><span>上下左右平移</span></div>
+            <div><kbd>方向键</kbd><span>同样可以操纵</span></div>
+            <div><kbd>Shift</kbd><span>短距冲刺，带冷却</span></div>
+            <div><kbd>Esc</kbd><span>暂停 / 继续</span></div>
+          </div>
+          <p class="fine">能量球加分并恢复能量。能量越高，得分倍率越高，受击伤害越低。生命耗尽即坠毁。</p>
+          <p class="fine touch-note">触屏时用方向键移动、冲刺键闪避；手机建议横屏游玩。</p>
+        </div>
+      </section>
+
+      <section id="pause" class="screen is-hidden">
+        <div class="panel panel-small">
+          <p class="eyebrow">HOLD</p>
+          <h2>航线暂停</h2>
+          <div class="actions">
+            <button id="resume-btn" type="button">继续飞行</button>
+            <button id="pause-menu-btn" class="ghost" type="button">返回标题</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameover" class="screen is-hidden">
+        <div class="panel">
+          <p class="eyebrow">SIGNAL LOST</p>
+          <h2>船体解体</h2>
+          <p class="lead">霓虹航道把你留在了后面。</p>
+          <div class="result">
+            <div>
+              <span>本局分数</span>
+              <strong id="final-score">0</strong>
+            </div>
+            <div>
+              <span>历史最高</span>
+              <strong id="final-best">0</strong>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="retry-btn" type="button">再飞一次</button>
+            <button id="over-menu-btn" class="ghost" type="button">返回标题</button>
+          </div>
+          <p class="fine">Enter 或 R 重新开始</p>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
