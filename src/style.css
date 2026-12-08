@@ -396,6 +396,23 @@ kbd {
   pointer-events: none;
 }
 
+.touch-pause {
+  display: none;
+  position: fixed;
+  z-index: 12;
+  top: max(12px, env(safe-area-inset-top));
+  right: 16px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(126, 246, 255, 0.5);
+  color: var(--ink);
+  background: rgba(5, 12, 24, 0.86);
+  box-shadow: 0 0 18px rgba(126, 246, 255, 0.16);
+  letter-spacing: 0.08em;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
 .touch-pad {
   display: grid;
   grid-template-columns: repeat(3, 46px);
@@ -476,7 +493,7 @@ kbd {
   100% { opacity: 0; transform: translate(-50%, -42px) scale(1.12); }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
   .screen {
     align-items: flex-start;
     overflow-y: auto;
@@ -508,8 +525,14 @@ kbd {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     left: 16px;
-    right: 16px;
+    right: 90px;
     gap: 8px 12px;
+  }
+
+  .touch-pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hud-bottom {

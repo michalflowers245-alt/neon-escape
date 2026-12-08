@@ -64,6 +64,7 @@ export class Game {
     this.input = new Input(signal)
     this.overlay = new Overlay(signal, {
       onStart: () => this.start(),
+      onPause: () => this.pause(),
       onResume: () => this.resume(),
       onMenu: () => this.backToMenu(),
     })

@@ -13,6 +13,7 @@ export interface HudStats {
 
 interface OverlayHandlers {
   onStart: () => void
+  onPause: () => void
   onResume: () => void
   onMenu: () => void
 }
@@ -40,6 +41,7 @@ export class Overlay {
   private readonly multiplier = must<HTMLElement>('mult')
   private readonly hint = must<HTMLElement>('hint')
   private readonly scorePop = must<HTMLElement>('score-pop')
+  private readonly touchPause = must<HTMLButtonElement>('touch-pause-btn')
   private readonly flashEl = must<HTMLElement>('flash')
   private readonly danger = must<HTMLElement>('danger')
   private readonly finalScore = must<HTMLElement>('final-score')
@@ -47,6 +49,7 @@ export class Overlay {
 
   constructor(signal: AbortSignal, handlers: OverlayHandlers) {
     must<HTMLButtonElement>('start-btn').addEventListener('click', handlers.onStart, { signal })
+    this.touchPause.addEventListener('click', handlers.onPause, { signal })
     must<HTMLButtonElement>('resume-btn').addEventListener('click', handlers.onResume, { signal })
     must<HTMLButtonElement>('pause-menu-btn').addEventListener('click', handlers.onMenu, { signal })
     must<HTMLButtonElement>('retry-btn').addEventListener('click', handlers.onStart, { signal })
@@ -67,6 +70,7 @@ export class Overlay {
     this.pause.classList.add('is-hidden')
     this.gameover.classList.add('is-hidden')
     this.hud.classList.remove('is-hidden')
+    this.touchPause.classList.remove('is-hidden')
     this.scorePop.textContent = ''
     this.scorePop.classList.remove('is-on')
   }
@@ -74,6 +78,7 @@ export class Overlay {
   showPaused(): void {
     this.pause.classList.remove('is-hidden')
     this.hud.classList.remove('is-hidden')
+    this.touchPause.classList.add('is-hidden')
   }
 
   showGameOver(score: number, best: number): void {
